@@ -1,0 +1,1 @@
+const {contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('api',{page:u=>ipcRenderer.invoke('page',u),ghost:u=>ipcRenderer.invoke('ghost',u),export:p=>ipcRenderer.invoke('export',p),beginBulk:()=>ipcRenderer.invoke('bulk-begin'),saveBulk:p=>ipcRenderer.invoke('bulk-save',p),finishBulk:p=>ipcRenderer.invoke('bulk-finish',p)});

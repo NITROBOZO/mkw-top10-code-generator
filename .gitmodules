@@ -1,0 +1,4 @@
+[submodule "tt-rec-tools"]
+	path = tt-rec-tools
+	url = https://github.com/AtishaRibeiro/TT-Rec-Tools.git
+	branch = dev

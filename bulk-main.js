@@ -1,0 +1,7 @@
+const {ipcMain,dialog}=require('electron');
+const fs=require('fs/promises'),path=require('path');
+const {bootstrapForCourse}=require('./bootstrap');
+let destination=null,jobs=[];
+ipcMain.handle('bulk-begin',async()=>{const r=await dialog.showOpenDialog({title:'Choose bulk export folder',properties:['openDirectory','createDirectory']});if(r.canceled)return false;destination=await fs.mkdtemp(path.join(r.filePaths[0],'mkw-all-top10-'));jobs=[];return true});
+ipcMain.handle('bulk-save',async(_,p)=>{if(!destination)throw Error('No bulk export active');const bootstrap=await bootstrapForCourse(p.bootstrap,p.courseId);const slug=String(jobs.length+1).padStart(3,'0')+'-'+p.track.replace(/[^a-zA-Z0-9_-]/g,'_')+'-'+p.category;const folder=path.join(destination,slug);await fs.mkdir(folder);await fs.writeFile(path.join(folder,'top10.txt'),p.code);await fs.writeFile(path.join(folder,'bootstrap.rkg'),bootstrap);const job={track:p.track,category:p.category,region:p.region,gameRegion:p.gameRegion,source:p.source,code:slug+'/top10.txt',bootstrap:slug+'/bootstrap.rkg'};jobs.push(job);await fs.writeFile(path.join(destination,'batch.json'),JSON.stringify({version:1,jobs},null,2));return jobs.length});
+ipcMain.handle('bulk-finish',async(_,report)=>{if(!destination)throw Error('No export active');await fs.writeFile(path.join(destination,'report.json'),JSON.stringify(report,null,2));const out=destination;destination=null;return out});

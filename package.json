@@ -1,0 +1,44 @@
+{
+  "name": "mkw-top10-studio",
+  "productName": "MKW Top 10 Studio",
+  "version": "1.0.0",
+  "description": "Generate Mario Kart Wii Top 10 Gecko codes from MKWLeaderboards",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win zip --x64"
+  },
+  "devDependencies": {
+    "electron": "20.1.0",
+    "electron-builder": "23.6.0"
+  },
+  "build": {
+    "appId": "io.mkwtop10.studio",
+    "artifactName": "MKW-Top-10-Studio-${version}-Windows-${arch}.${ext}",
+    "files": [
+      "bootstrap-template.rkg",
+      "bootstrap.js",
+      "bulk-main.js",
+      "download.js",
+      "index.html",
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "README.txt",
+      "README-Windows.txt",
+      "tt-rec-tools/customtop10/constants.js",
+      "tt-rec-tools/customtop10/functions.js",
+      "tt-rec-tools/LICENSE",
+      "package.json"
+    ],
+    "extraFiles": [
+      "README-Windows.txt",
+      "start-windows.bat"
+    ],
+    "win": {
+      "target": ["zip"],
+      "signAndEditExecutable": false
+    }
+  }
+}
